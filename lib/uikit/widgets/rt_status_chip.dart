@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+
+enum RtStatus { active, pending, blocked, offline }
+
+class RtStatusChip extends StatelessWidget {
+  const RtStatusChip({required this.status, super.key});
+
+  final RtStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, color) = switch (status) {
+      RtStatus.active => ('Active', Colors.green),
+      RtStatus.pending => ('Pending', Colors.orange),
+      RtStatus.blocked => ('Blocked', Colors.red),
+      RtStatus.offline => ('Offline', Colors.grey),
+    };
+
+    return Chip(
+      label: Text(label),
+      backgroundColor: color.withValues(alpha: 0.18),
+      side: BorderSide(color: color),
+    );
+  }
+}
