@@ -32,8 +32,6 @@ class SettingsPage extends StatelessWidget {
                 builder: (context, state) {
                   final loaded = state is SettingsLoaded ? state : null;
                   final language = loaded?.language ?? 'ru';
-                  final screenshotProtection =
-                      loaded?.screenshotProtection ?? true;
                   final themeNotifier = context.watch<ThemeNotifier>();
                   final platformBrightness = MediaQuery.platformBrightnessOf(
                     context,
@@ -97,24 +95,6 @@ class SettingsPage extends StatelessWidget {
                               value ? ThemeMode.dark : ThemeMode.light,
                             );
                           },
-                        ),
-                      ),
-                      _Section(
-                        title: context.tl('security_section'),
-                        child: Column(
-                          children: [
-                            _SettingsSwitchTile(
-                              icon: Icons.shield_outlined,
-                              title: context.tl('block_screenshots'),
-                              subtitle: context.tl('qr_protection'),
-                              value: screenshotProtection,
-                              onChanged: (value) {
-                                context.read<SettingsBloc>().add(
-                                  SettingsScreenshotProtectionChanged(value),
-                                );
-                              },
-                            ),
-                          ],
                         ),
                       ),
                       _Section(

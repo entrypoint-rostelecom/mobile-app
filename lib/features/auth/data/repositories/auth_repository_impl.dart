@@ -84,12 +84,6 @@ class AuthRepositoryImpl implements AuthRepository {
       }
       return user;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionError ||
-          e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.receiveTimeout) {
-        throw const NetworkError('Для входа требуется интернет-соединение');
-      }
-
       final statusCode = e.response?.statusCode;
       final responseData = e.response?.data;
       if (statusCode == 401) {

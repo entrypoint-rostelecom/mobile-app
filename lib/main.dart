@@ -76,7 +76,6 @@ class _MainAppState extends State<MainApp> {
   late final AuthRepository _authRepository;
   late final QrPayloadService _qrPayloadService;
   late final OnboardingService _onboardingService;
-  late final ScreenshotProtectionService _screenshotProtectionService;
   late final RsaService _rsaService;
   late final RsaSignatureRecoveryService _rsaSignatureRecoveryService;
   late final NetworkTimeService _networkTimeService;
@@ -118,10 +117,7 @@ class _MainAppState extends State<MainApp> {
       authRepository: _authRepository,
     );
     _onboardingService = OnboardingService(widget.prefs);
-    _screenshotProtectionService = ScreenshotProtectionService();
-    await _screenshotProtectionService.setEnabled(
-      widget.prefs.getBool('block_screenshots') ?? true,
-    );
+    await ScreenshotProtectionService().enable();
 
     _unauthorizedSubscription = UnauthorizedEventBus.instance.stream.listen((
       _,
@@ -176,9 +172,6 @@ class _MainAppState extends State<MainApp> {
           RepositoryProvider<OnboardingService>.value(
             value: _onboardingService,
           ),
-          RepositoryProvider<ScreenshotProtectionService>.value(
-            value: _screenshotProtectionService,
-          ),
         ],
         child: MultiBlocProvider(
           providers: [
@@ -212,68 +205,51 @@ class _MainAppState extends State<MainApp> {
           ],
           child: Consumer<ThemeNotifier>(
             builder: (context, themeNotifier, _) {
-              return BlocListener<SettingsBloc, SettingsState>(
-                listenWhen: (previous, current) {
-                  if (previous is SettingsLoaded && current is SettingsLoaded) {
-                    return previous.screenshotProtection !=
-                        current.screenshotProtection;
-                  }
-                  return current is SettingsLoaded;
-                },
-                listener: (context, state) async {
-                  if (state is! SettingsLoaded) {
-                    return;
-                  }
-                  await context.read<ScreenshotProtectionService>().setEnabled(
-                    state.screenshotProtection,
+              return BlocBuilder<SettingsBloc, SettingsState>(
+                builder: (context, settingsState) {
+                  final code = settingsState is SettingsLoaded
+                      ? settingsState.language
+                      : widget.currentLanguage;
+                  return MaterialApp.router(
+                    title: 'RT Entry Point',
+                    debugShowCheckedModeBanner: false,
+                    theme: AppTheme.light,
+                    darkTheme: AppTheme.dark,
+                    themeMode: themeNotifier.themeMode,
+                    locale: Locale(code),
+                    supportedLocales: const [
+                      Locale('ru', 'RU'),
+                      Locale('en', 'US'),
+                    ],
+                    localizationsDelegates: const [
+                      AppLocalizations.delegate,
+                      GlobalMaterialLocalizations.delegate,
+                      GlobalWidgetsLocalizations.delegate,
+                      GlobalCupertinoLocalizations.delegate,
+                    ],
+                    routerConfig: appRouter.config(
+                      navigatorObservers: () => [],
+                    ),
+                    builder: (context, child) {
+                      final brightness = Theme.of(context).brightness;
+                      currentColors.value = brightness == Brightness.dark
+                          ? AppColors.dark
+                          : AppColors.light;
+
+                      return AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: SystemUiOverlayStyle(
+                          systemNavigationBarColor: Colors.transparent,
+                          systemNavigationBarIconBrightness:
+                              brightness == Brightness.dark
+                              ? Brightness.light
+                              : Brightness.dark,
+                          systemNavigationBarContrastEnforced: false,
+                        ),
+                        child: child!,
+                      );
+                    },
                   );
                 },
-                child: BlocBuilder<SettingsBloc, SettingsState>(
-                  builder: (context, settingsState) {
-                    final code = settingsState is SettingsLoaded
-                        ? settingsState.language
-                        : widget.currentLanguage;
-                    return MaterialApp.router(
-                      title: 'RT Entry Point',
-                      debugShowCheckedModeBanner: false,
-                      theme: AppTheme.light,
-                      darkTheme: AppTheme.dark,
-                      themeMode: themeNotifier.themeMode,
-                      locale: Locale(code),
-                      supportedLocales: const [
-                        Locale('ru', 'RU'),
-                        Locale('en', 'US'),
-                      ],
-                      localizationsDelegates: const [
-                        AppLocalizations.delegate,
-                        GlobalMaterialLocalizations.delegate,
-                        GlobalWidgetsLocalizations.delegate,
-                        GlobalCupertinoLocalizations.delegate,
-                      ],
-                      routerConfig: appRouter.config(
-                        navigatorObservers: () => [],
-                      ),
-                      builder: (context, child) {
-                        final brightness = Theme.of(context).brightness;
-                        currentColors.value = brightness == Brightness.dark
-                            ? AppColors.dark
-                            : AppColors.light;
-
-                        return AnnotatedRegion<SystemUiOverlayStyle>(
-                          value: SystemUiOverlayStyle(
-                            systemNavigationBarColor: Colors.transparent,
-                            systemNavigationBarIconBrightness:
-                                brightness == Brightness.dark
-                                ? Brightness.light
-                                : Brightness.dark,
-                            systemNavigationBarContrastEnforced: false,
-                          ),
-                          child: child!,
-                        );
-                      },
-                    );
-                  },
-                ),
               );
             },
           ),
