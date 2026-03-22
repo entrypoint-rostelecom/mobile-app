@@ -13,7 +13,6 @@ class MainActivity : FlutterActivity() {
 
 	override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
 		super.configureFlutterEngine(flutterEngine)
-		// Ensure generated plugins are registered so platform plugins (e.g. secure storage) are available.
 		GeneratedPluginRegistrant.registerWith(flutterEngine)
 		MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
 			.setMethodCallHandler { call, result ->

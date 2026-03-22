@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/rt_design_tokens.dart';
 import '../../core/localization/dictionary_helper.dart';
 
 class NoInternetOverlay extends StatelessWidget {
@@ -8,10 +10,13 @@ class NoInternetOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: Colors.black54,
+      color: AppColorsExt.fade,
       child: const Center(
         child: Card(
-          child: Padding(padding: EdgeInsets.all(16), child: _NoInternetText()),
+          child: Padding(
+            padding: EdgeInsets.all(RTSpace.s4),
+            child: _NoInternetText(),
+          ),
         ),
       ),
     );

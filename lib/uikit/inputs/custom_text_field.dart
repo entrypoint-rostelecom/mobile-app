@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_fonts.dart';
+import '../../core/constants/rt_design_tokens.dart';
 
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
@@ -63,12 +64,23 @@ class _CustomTextFieldState extends State<CustomTextField> {
     final hasFocus = _focusNode.hasFocus;
     final hasError = widget.errorText.isNotEmpty;
     final hasText = _controller.text.isNotEmpty;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final focusColor = isDark ? AppColorsExt.white : AppColorsExt.primary;
+    final idleColor = isDark ? AppColorsExt.white : AppColorsExt.border2;
+    final labelColor = hasError
+      ? AppColorsExt.negative
+      : isDark
+      ? AppColorsExt.white
+      : hasFocus
+      ? AppColorsExt.primary
+      : AppColorsExt.fill2;
 
     final borderColor = hasError
         ? AppColorsExt.negative
         : hasFocus
-        ? AppColorsExt.primary
-        : AppColorsExt.border2;
+      ? focusColor
+      : idleColor;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,6 +96,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
           ),
           decoration: InputDecoration(
             labelText: widget.label,
+            labelStyle: TextStyles.text.copyWith(color: labelColor),
+            floatingLabelStyle: TextStyles.text.copyWith(color: labelColor),
             suffixIcon: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -111,11 +125,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ],
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(RTRadius.xl),
               borderSide: BorderSide(color: borderColor),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(RTRadius.xl),
               borderSide: BorderSide(color: borderColor, width: 1.5),
             ),
           ),

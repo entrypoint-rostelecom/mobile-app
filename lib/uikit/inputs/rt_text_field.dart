@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_fonts.dart';
+import '../../core/constants/rt_design_tokens.dart';
 
 class RtTextField extends StatefulWidget {
   const RtTextField({
@@ -94,7 +95,7 @@ class _RtTextFieldState extends State<RtTextField> {
           ],
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
           borderSide: BorderSide(
             color: hasError
                 ? AppColorsExt.negative

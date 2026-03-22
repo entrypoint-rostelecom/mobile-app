@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/rt_design_tokens.dart';
 
 class AppDialog extends StatelessWidget {
   const AppDialog({
@@ -20,7 +21,7 @@ class AppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final isTablet = size.shortestSide >= 600;
-    final double maxWidthForPhone = size.width - 32;
+    final double maxWidthForPhone = size.width - (RTSpace.s8);
     final double maxWidthForTablet =
       size.width * 0.6 < 500 ? size.width * 0.6 : 500.0;
     final double maxWidth = isTablet
@@ -28,15 +29,20 @@ class AppDialog extends StatelessWidget {
       : maxWidthForPhone.clamp(0.0, maxWidthForPhone);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: RTSpace.s4),
       child: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxWidth, minWidth: 280),
           child: Material(
             color: AppColorsExt.bg1,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(RTRadius.xl),
+            ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
+              padding: const EdgeInsets.symmetric(
+                horizontal: RTSpace.s5,
+                vertical: RTSpace.s8,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -46,7 +52,7 @@ class AppDialog extends StatelessWidget {
                       style: Theme.of(context).textTheme.displaySmall,
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: RTSpace.s4),
                   ],
                   if (subtitle?.isNotEmpty ?? false) ...[
                     Text(
@@ -54,7 +60,7 @@ class AppDialog extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: RTSpace.s4),
                   ],
                   if (scrollable)
                     Flexible(

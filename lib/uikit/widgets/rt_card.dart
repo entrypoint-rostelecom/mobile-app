@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/rt_design_tokens.dart';
+
 class RtCard extends StatelessWidget {
-  const RtCard({required this.child, super.key, this.padding = const EdgeInsets.all(20)});
+  const RtCard({
+    required this.child,
+    super.key,
+    this.padding = const EdgeInsets.all(RTSpace.s5),
+  });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -11,7 +17,7 @@ class RtCard extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(RTRadius.xl),
         side: BorderSide(color: Theme.of(context).dividerColor),
       ),
       child: Padding(

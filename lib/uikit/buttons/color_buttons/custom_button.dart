@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/rt_design_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 
 class AppColorSet {
@@ -67,12 +68,13 @@ class CustomButton extends StatelessWidget {
 
     return Material(
       color: bgColor,
-      borderRadius: borderRadius ?? BorderRadius.circular(8),
+      borderRadius: borderRadius ?? BorderRadius.circular(RTRadius.xl),
       child: InkWell(
         onTap: isDisabled ? null : onTap,
         splashColor: colors.pressed,
         highlightColor: colors.pressed,
-        borderRadius: borderRadius ?? const BorderRadius.all(Radius.circular(8)),
+        borderRadius:
+            borderRadius ?? const BorderRadius.all(Radius.circular(RTRadius.xl)),
         child: SizedBox(
           height: height,
           width: width,
@@ -84,7 +86,7 @@ class CustomButton extends StatelessWidget {
               children: [
                 if (isLoading)
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsets.only(right: RTSpace.s2),
                     child: SizedBox(
                       width: 24,
                       height: 24,

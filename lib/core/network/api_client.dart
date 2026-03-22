@@ -28,7 +28,7 @@ class ApiClient {
     _addLoggingInterceptor();
   }
 
- // static const baseUrl = 'http://192.168.31.6:8000';
+  //static const baseUrl = 'http://192.168.31.206:8000';
  static const baseUrl = 'http://194.113.106.44:8000';
 
   static const _hostKey = 'USR_HOST';

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/rt_design_tokens.dart';
+
 enum RtStatus { active, pending, blocked, offline }
 
 class RtStatusChip extends StatelessWidget {
@@ -10,10 +12,10 @@ class RtStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (status) {
-      RtStatus.active => ('Active', Colors.green),
-      RtStatus.pending => ('Pending', Colors.orange),
-      RtStatus.blocked => ('Blocked', Colors.red),
-      RtStatus.offline => ('Offline', Colors.grey),
+      RtStatus.active => ('Active', RTColors.success),
+      RtStatus.pending => ('Pending', RTColors.warning),
+      RtStatus.blocked => ('Blocked', RTColors.error),
+      RtStatus.offline => ('Offline', RTColors.neutral500),
     };
 
     return Chip(

@@ -183,9 +183,9 @@ class _MainAppState extends State<MainApp> {
         child: MultiBlocProvider(
           providers: [
             BlocProvider(
-              create: (context) => SessionBloc(
-                authRepository: context.read<AuthRepository>(),
-              )..add(SessionStarted()),
+              create: (context) =>
+                  SessionBloc(authRepository: context.read<AuthRepository>())
+                    ..add(SessionStarted()),
             ),
             BlocProvider(
               create: (context) => AuthBloc(

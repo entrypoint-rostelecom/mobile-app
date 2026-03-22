@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_fonts.dart';
+import '../../core/constants/rt_design_tokens.dart';
 
 class CustomTextArea extends StatefulWidget {
   const CustomTextArea({
@@ -80,7 +81,7 @@ class _CustomTextAreaState extends State<CustomTextArea> {
             counterText: '${_controller.text.length}/${widget.maxLength}',
             fillColor: AppColorsExt.bg1,
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(RTRadius.xl),
               borderSide: BorderSide(
                 color: hasError
                     ? AppColorsExt.negative
@@ -91,7 +92,7 @@ class _CustomTextAreaState extends State<CustomTextArea> {
               ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(RTRadius.xl),
               borderSide: BorderSide(
                 color: hasError ? AppColorsExt.negative : AppColorsExt.primary,
                 width: 1.5,

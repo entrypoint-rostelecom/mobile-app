@@ -40,7 +40,9 @@ class _SplashPageState extends State<SplashPage> {
       _handled = true;
       final isOnline = context.read<ConnectivityBloc>().state.isOnline;
       if (isOnline) {
-        context.read<AuthBloc>().add(AuthPublicKeySyncRequested(user: state.user));
+        context.read<AuthBloc>().add(
+          AuthPublicKeySyncRequested(user: state.user),
+        );
       }
       context.router.replaceAll([const HomeRoute()]);
     }

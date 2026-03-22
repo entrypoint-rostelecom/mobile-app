@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/rt_design_tokens.dart';
 import '../../features/connectivity/bloc/connectivity_bloc.dart';
 import '../banner/offline_banner.dart';
 
@@ -37,7 +38,7 @@ class BigAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ? null
                     : [
                         Padding(
-                          padding: const EdgeInsets.only(right: 16),
+                          padding: const EdgeInsets.only(right: RTSpace.s4),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: actions!,
@@ -48,7 +49,7 @@ class BigAppBar extends StatelessWidget implements PreferredSizeWidget {
                 title: title == null
                     ? null
                     : Padding(
-                        padding: const EdgeInsets.only(left: 18),
+                        padding: const EdgeInsets.only(left: RTSpace.s5),
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: Text(

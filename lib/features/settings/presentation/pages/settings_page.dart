@@ -2,7 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_fonts.dart';
+import '../../../../core/constants/rt_design_tokens.dart';
 import '../../../../core/localization/dictionary_helper.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_notifier.dart';
@@ -48,7 +50,7 @@ class SettingsPage extends StatelessWidget {
                       : 'admin';
 
                   return ListView(
-                    padding: const EdgeInsets.only(bottom: 16),
+                    padding: const EdgeInsets.only(bottom: RTSpace.s4),
                     children: [
                       _Section(
                         title: context.tl('profile_section'),
@@ -127,7 +129,7 @@ class SettingsPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        padding: const EdgeInsets.symmetric(horizontal: RTSpace.s6),
                         child: Text(
                           context.tl('settings_footer'),
                           textAlign: TextAlign.center,
@@ -170,7 +172,12 @@ class _Section extends StatelessWidget {
               )
             : null,
       ),
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+      padding: const EdgeInsets.fromLTRB(
+        RTSpace.s6,
+        RTSpace.s6,
+        RTSpace.s6,
+        RTSpace.s4,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -180,7 +187,7 @@ class _Section extends StatelessWidget {
               color: screenTheme.settingsTextSecondary,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: RTSpace.s4),
           child,
         ],
       ),
@@ -199,10 +206,10 @@ class _ProfileTile extends StatelessWidget {
     final screenTheme = Theme.of(context).extension<AppScreenTheme>()!;
     return Container(
       height: 80,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(RTSpace.s4),
       decoration: BoxDecoration(
         color: screenTheme.settingsTile,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(RTRadius.xl),
       ),
       child: Row(
         children: [
@@ -213,9 +220,9 @@ class _ProfileTile extends StatelessWidget {
               color: screenTheme.languageActiveBorder,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.person_outline, color: Colors.white),
+            child: Icon(Icons.person_outline, color: AppColorsExt.white),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: RTSpace.s4),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,16 +268,16 @@ class _LanguageTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenTheme = Theme.of(context).extension<AppScreenTheme>()!;
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(RTRadius.xl),
       onTap: onTap,
       child: Container(
         height: active ? 60 : 56,
-        padding: EdgeInsets.symmetric(horizontal: active ? 18 : 16),
+        padding: EdgeInsets.symmetric(horizontal: active ? 18 : RTSpace.s4),
         decoration: BoxDecoration(
           color: active
               ? screenTheme.languageActiveBg
               : screenTheme.settingsTile,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
           border: active
               ? Border.all(color: screenTheme.languageActiveBorder, width: 2)
               : null,
@@ -284,7 +291,7 @@ class _LanguageTile extends StatelessWidget {
                   ? screenTheme.languageActiveBorder
                   : screenTheme.settingsTextPrimary,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: RTSpace.s3),
             Expanded(
               child: Text(
                 label,
@@ -334,15 +341,15 @@ class _SettingsSwitchTile extends StatelessWidget {
     final screenTheme = Theme.of(context).extension<AppScreenTheme>()!;
     return Container(
       height: 76,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(RTSpace.s4),
       decoration: BoxDecoration(
         color: screenTheme.settingsTile,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(RTRadius.xl),
       ),
       child: Row(
         children: [
           Icon(icon, size: 20, color: screenTheme.settingsTextPrimary),
-          const SizedBox(width: 12),
+          const SizedBox(width: RTSpace.s3),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -379,19 +386,19 @@ class _LogoutTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenTheme = Theme.of(context).extension<AppScreenTheme>()!;
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(RTRadius.xl),
       onTap: onTap,
       child: Container(
         height: 56,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: RTSpace.s4),
         decoration: BoxDecoration(
           color: screenTheme.logoutBg,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
         ),
         child: Row(
           children: [
             Icon(Icons.logout, color: screenTheme.logoutText, size: 20),
-            const SizedBox(width: 12),
+            const SizedBox(width: RTSpace.s3),
             Expanded(
               child: Text(
                 context.tl('logout_of_account'),

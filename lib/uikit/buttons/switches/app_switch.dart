@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/rt_design_tokens.dart';
 
 class AppSwitch extends StatefulWidget {
   const AppSwitch({
@@ -65,7 +66,7 @@ class _AppSwitchState extends State<AppSwitch>
             DecoratedBox(
               decoration: BoxDecoration(
                 color: backgroundColor,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(RTRadius.xl),
               ),
               child: const SizedBox.expand(),
             ),
@@ -76,10 +77,10 @@ class _AppSwitchState extends State<AppSwitch>
                 return Positioned(
                   left: offset,
                   top: 2,
-                  child: const Material(
-                    color: Colors.white,
-                    shape: CircleBorder(),
-                    child: SizedBox(width: 24, height: 24),
+                  child: Material(
+                    color: AppColorsExt.white,
+                    shape: const CircleBorder(),
+                    child: const SizedBox(width: 24, height: 24),
                   ),
                 );
               },

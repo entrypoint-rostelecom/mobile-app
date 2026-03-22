@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/rt_design_tokens.dart';
+
 Future<T?> showCustomBottomSheet<T>({
   required BuildContext context,
   required String title,
@@ -11,7 +13,7 @@ Future<T?> showCustomBottomSheet<T>({
     useSafeArea: true,
     useRootNavigator: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(RTRadius.xl)),
     ),
     backgroundColor: Colors.transparent,
     constraints: BoxConstraints(
@@ -39,23 +41,23 @@ class _BottomSheetWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(RTRadius.xl)),
       color: Theme.of(context).cardColor,
       child: Padding(
         padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
-          top: 8,
-          bottom: MediaQuery.of(context).viewPadding.bottom + 16,
+          left: RTSpace.s4,
+          right: RTSpace.s4,
+          top: RTSpace.s2,
+          bottom: MediaQuery.of(context).viewPadding.bottom + RTSpace.s4,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const DragHandle(),
-            const SizedBox(height: 8),
+            const SizedBox(height: RTSpace.s2),
             if (title.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
+                padding: const EdgeInsets.symmetric(vertical: RTSpace.s5),
                 child: Text(title, style: Theme.of(context).textTheme.displaySmall),
               ),
             Flexible(
@@ -87,7 +89,7 @@ class DragHandle extends StatelessWidget {
                 .enabledBorder!
                 .borderSide
                 .color,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(RTRadius.xl),
           ),
         ),
       ),

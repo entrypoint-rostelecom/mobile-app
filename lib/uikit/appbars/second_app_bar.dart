@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_fonts.dart';
+import '../../core/constants/rt_design_tokens.dart';
 import '../../features/connectivity/bloc/connectivity_bloc.dart';
 import '../banner/offline_banner.dart';
 
@@ -54,7 +55,7 @@ class SecondAppBar extends StatelessWidget implements PreferredSizeWidget {
                         decoration: BoxDecoration(
                           color: leadingBackgroundColor,
                           borderRadius: const BorderRadius.all(
-                            Radius.circular(8),
+                            Radius.circular(RTRadius.xl),
                           ),
                         ),
                         child: IconButton(
@@ -64,7 +65,7 @@ class SecondAppBar extends StatelessWidget implements PreferredSizeWidget {
                           icon: Icon(
                             Icons.chevron_left,
                             color: isLoading
-                                ? Colors.grey[400]
+                                ? AppColorsExt.fill2Dis
                                 : AppColorsExt.fill1,
                           ),
                         ),
@@ -81,7 +82,7 @@ class SecondAppBar extends StatelessWidget implements PreferredSizeWidget {
                               subtitle!,
                               style: TextStyles.textSmall.copyWith(
                                 color: isLoading
-                                    ? Colors.grey[400]
+                                    ? AppColorsExt.fill2Dis
                                     : AppColorsExt.fill2,
                               ),
                             ),

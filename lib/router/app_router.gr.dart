@@ -16,7 +16,7 @@ import 'package:rt_entry_point/features/auth/presentation/pages/pending_approval
     as _i4;
 import 'package:rt_entry_point/features/auth/presentation/pages/splash_page.dart'
     as _i7;
-import 'package:rt_entry_point/features/home/presentation/pages/home_page.dart'
+import 'package:rt_entry_point/home_page.dart'
     as _i1;
 import 'package:rt_entry_point/features/onboarding/presentation/pages/onboarding_page.dart'
     as _i3;

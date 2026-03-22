@@ -1,10 +1,14 @@
+import 'dart:ui' as ui;
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../core/constants/app_assets.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_fonts.dart';
+import '../../../../core/constants/rt_design_tokens.dart';
 import '../../../../core/errors/app_errors.dart';
 import '../../../../core/localization/dictionary_helper.dart';
 import '../../../../core/services/device_time_service.dart';
@@ -97,7 +101,12 @@ class _QrPassPageState extends State<QrPassPage> with WidgetsBindingObserver {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 14, 24, 24),
+            padding: const EdgeInsets.fromLTRB(
+              RTSpace.s6,
+              RTSpace.s3,
+              RTSpace.s6,
+              RTSpace.s6,
+            ),
             child: Column(
               children: [
                 _TopPassBar(
@@ -142,7 +151,8 @@ class _QrPassPageState extends State<QrPassPage> with WidgetsBindingObserver {
                     ],
                     child: BlocBuilder<ConnectivityBloc, ConnectivityState>(
                       builder: (context, connectivityState) {
-                        final isOffline = connectivityState is ConnectivityOffline;
+                        final isOffline =
+                            connectivityState is ConnectivityOffline;
                         return BlocBuilder<QrBloc, QrState>(
                           builder: (context, state) {
                             final failure = state is QrFailure ? state : null;
@@ -158,7 +168,9 @@ class _QrPassPageState extends State<QrPassPage> with WidgetsBindingObserver {
                                   if (!opened || !context.mounted) {
                                     return;
                                   }
-                                  context.read<QrBloc>().add(QrGenerateRequested());
+                                  context.read<QrBloc>().add(
+                                    QrGenerateRequested(),
+                                  );
                                 },
                               );
                             }
@@ -173,7 +185,10 @@ class _QrPassPageState extends State<QrPassPage> with WidgetsBindingObserver {
                               _ => '',
                             };
                             final timeText = _formatSeconds(secondsLeft);
-                            final progress = (secondsLeft / _qrTtl).clamp(0.0, 1.0);
+                            final progress = (secondsLeft / _qrTtl).clamp(
+                              0.0,
+                              1.0,
+                            );
 
                             return SingleChildScrollView(
                               child: Column(
@@ -200,7 +215,9 @@ class _QrPassPageState extends State<QrPassPage> with WidgetsBindingObserver {
                                     context.tl('scanner_hint'),
                                     textAlign: TextAlign.center,
                                     style: TextStyles.text.copyWith(
-                                      color: Colors.white.withValues(alpha: 0.82),
+                                      color: AppColorsExt.white.withValues(
+                                        alpha: 0.82,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -244,7 +261,7 @@ class _TopPassBar extends StatelessWidget {
           height: 56,
           decoration: BoxDecoration(
             color: screenTheme.settingsTile,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(RTRadius.xl),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -252,13 +269,17 @@ class _TopPassBar extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 14),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: RTSpace.s1,
+                  ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                    color: AppColorsExt.white,
+                    borderRadius: BorderRadius.circular(RTRadius.xl),
                   ),
                   child: Image.asset(
-                    AppAssets.horizontalLogoForLocale(Localizations.localeOf(context)),
+                    AppAssets.horizontalLogoForLocale(
+                      Localizations.localeOf(context),
+                    ),
                     width: 100,
                     height: 24,
                     fit: BoxFit.contain,
@@ -314,15 +335,16 @@ class _PassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(RTSpace.s6),
       decoration: BoxDecoration(
         color: screenTheme.settingsTile,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(RTRadius.xl),
         boxShadow: [
           BoxShadow(
             color: screenTheme.qrCardShadow,
-            blurRadius: 15,
-            offset: const Offset(0, 10),
+            blurRadius: RTShadows.lg.blurRadius,
+            spreadRadius: RTShadows.lg.spreadRadius,
+            offset: RTShadows.lg.offset,
           ),
         ],
       ),
@@ -377,7 +399,9 @@ class _PassCard extends StatelessWidget {
               minHeight: 4,
               value: progress,
               backgroundColor: screenTheme.qrTrackBg,
-              valueColor: AlwaysStoppedAnimation<Color>(screenTheme.qrTrackActive),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                screenTheme.qrTrackActive,
+              ),
             ),
           ),
         ],
@@ -395,24 +419,23 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenTheme = Theme.of(context).extension<AppScreenTheme>()!;
-    final bg =
-      isOffline ? screenTheme.statusErrorBg : screenTheme.statusOkBg;
+    final bg = isOffline ? screenTheme.statusErrorBg : screenTheme.statusOkBg;
     final border = isOffline
-      ? screenTheme.statusErrorBorder
-      : screenTheme.statusOkBorder;
+        ? screenTheme.statusErrorBorder
+        : screenTheme.statusOkBorder;
     final dot = isOffline
-      ? screenTheme.statusErrorBorder
-      : screenTheme.statusOkBorder;
+        ? screenTheme.statusErrorBorder
+        : screenTheme.statusOkBorder;
     final textColor = isOffline
-      ? screenTheme.statusErrorText
-      : screenTheme.statusOkText;
+        ? screenTheme.statusErrorText
+        : screenTheme.statusOkText;
 
     return Container(
       height: 38,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: RTSpace.s4),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(RTRadius.pill),
         border: Border.all(color: border),
       ),
       child: Row(
@@ -439,58 +462,115 @@ class _QrCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenTheme = Theme.of(context).extension<AppScreenTheme>()!;
-    const cardColor = Colors.white;
-    const qrInnerColor = Colors.white;
+    final cardColor = AppColorsExt.white;
+    final qrInnerColor = AppColorsExt.white;
     if (payload.isEmpty) {
       return Container(
         width: 256,
         height: 256,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(RTSpace.s3),
         decoration: BoxDecoration(
           color: cardColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
           border: Border.all(color: screenTheme.qrTrackBg, width: 4),
         ),
-        child: Center(
-          child: Text(
-            context.tl('qr_not_generated'),
-            textAlign: TextAlign.center,
-            style: TextStyles.text.copyWith(
-              color: screenTheme.settingsTextSecondary,
-            ),
-          ),
-        ),
+        child: _QrSkeleton(screenTheme: screenTheme),
       );
     }
 
     return Container(
       width: 256,
       height: 256,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(RTSpace.s3),
       decoration: BoxDecoration(
         color: cardColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(RTRadius.xl),
         border: Border.all(color: screenTheme.qrTrackBg, width: 4),
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
           color: qrInnerColor,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
           child: QrImageView(
             data: payload,
             version: QrVersions.auto,
             size: 224,
             backgroundColor: qrInnerColor,
-            eyeStyle: const QrEyeStyle(
+            eyeStyle: QrEyeStyle(
               eyeShape: QrEyeShape.square,
-              color: Colors.black,
+              color: AppColorsExt.black,
             ),
-            dataModuleStyle: const QrDataModuleStyle(
+            dataModuleStyle: QrDataModuleStyle(
               dataModuleShape: QrDataModuleShape.square,
-              color: Colors.black,
+              color: AppColorsExt.black,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QrSkeleton extends StatefulWidget {
+  const _QrSkeleton({required this.screenTheme});
+
+  final AppScreenTheme screenTheme;
+
+  @override
+  State<_QrSkeleton> createState() => _QrSkeletonState();
+}
+
+class _QrSkeletonState extends State<_QrSkeleton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final qrInnerColor = AppColorsExt.white;
+    return FadeTransition(
+      opacity: Tween<double>(begin: 0.3, end: 0.8).animate(
+        CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+      ),
+      child: ImageFiltered(
+        imageFilter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(RTRadius.xl),
+            color: qrInnerColor,
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(RTRadius.xl),
+            child: QrImageView(
+              data: "qr_code_skeleton_pass_placeholder",
+              version: QrVersions.auto,
+              size: 224,
+              backgroundColor: qrInnerColor,
+              eyeStyle: const QrEyeStyle(
+                eyeShape: QrEyeShape.square,
+                color: Colors.grey,
+              ),
+              dataModuleStyle: const QrDataModuleStyle(
+                dataModuleShape: QrDataModuleShape.square,
+                color: Colors.grey,
+              ),
             ),
           ),
         ),
@@ -527,20 +607,20 @@ class _RefreshButton extends StatelessWidget {
           color: enabled
               ? screenTheme.qrTrackActive
               : screenTheme.qrTrackActive.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
         ),
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: AppColorsExt.white,
                 ),
               )
             : Text(
                 label,
-                style: TextStyles.textSemi.copyWith(color: Colors.white),
+                style: TextStyles.textSemi.copyWith(color: AppColorsExt.white),
               ),
       ),
     );
@@ -558,15 +638,16 @@ class _AutoTimeDisabledCard extends StatelessWidget {
     return Center(
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(RTSpace.s6),
         decoration: BoxDecoration(
           color: screenTheme.settingsTile,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(RTRadius.xl),
           boxShadow: [
             BoxShadow(
               color: screenTheme.qrCardShadow,
-              blurRadius: 15,
-              offset: const Offset(0, 10),
+              blurRadius: RTShadows.lg.blurRadius,
+              spreadRadius: RTShadows.lg.spreadRadius,
+              offset: RTShadows.lg.offset,
             ),
           ],
         ),
@@ -576,12 +657,16 @@ class _AutoTimeDisabledCard extends StatelessWidget {
           children: [
             Text(
               context.tl('auto_time_disabled_title'),
-              style: TextStyles.h4.copyWith(color: screenTheme.settingsTextPrimary),
+              style: TextStyles.h4.copyWith(
+                color: screenTheme.settingsTextPrimary,
+              ),
             ),
             const SizedBox(height: 12),
             Text(
               context.tl('auto_time_disabled_description'),
-              style: TextStyles.text.copyWith(color: screenTheme.settingsTextSecondary),
+              style: TextStyles.text.copyWith(
+                color: screenTheme.settingsTextSecondary,
+              ),
             ),
             const SizedBox(height: 20),
             SizedBox(

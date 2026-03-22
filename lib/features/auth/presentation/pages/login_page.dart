@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_fonts.dart';
+import '../../../../core/constants/rt_design_tokens.dart';
 import '../../../../core/localization/dictionary_helper.dart';
 import '../../../../features/connectivity/bloc/connectivity_bloc.dart';
 import '../../../../router/app_router.gr.dart';
@@ -209,9 +210,9 @@ class _TopHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = compact ? 120.0 : 200.0;
-    final logoWidth = compact ? 120.0 : 180.0;
-    final logoHeight = compact ? 48.0 : 64.0;
+    final height = compact ? 100.0 : 140.0;
+    final logoWidth = compact ? 180.0 : 240.0;
+    final logoHeight = compact ? 60.0 : 70.0;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 350),
@@ -229,35 +230,20 @@ class _TopHeader extends StatelessWidget {
           stops: const [0.0, 0.5, 1.0],
         ),
         borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(40),
-          bottomRight: Radius.circular(40),
+          bottomLeft: Radius.circular(RTRadius.xl),
+          bottomRight: Radius.circular(RTRadius.xl),
         ),
         boxShadow: [
           BoxShadow(
             color: AppColorsExt.primary.withValues(alpha: 0.3),
-            blurRadius: 16,
-            offset: const Offset(0, 8),
+            blurRadius: RTShadows.lg.blurRadius,
+            spreadRadius: RTShadows.lg.spreadRadius,
+            offset: RTShadows.lg.offset,
           ),
         ],
       ),
       child: Stack(
         children: [
-          // Background abstract shape (Rostelecom slanted style)
-          Positioned(
-            right: -20,
-            bottom: -20,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 350),
-              width: compact ? 100 : 160,
-              transform: Matrix4.rotationZ(-0.2),
-
-              height: compact ? 100 : 160,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(40),
-              ),
-            ),
-          ),
           Positioned(
             left: -30,
             top: -10,
@@ -268,8 +254,8 @@ class _TopHeader extends StatelessWidget {
               transform: Matrix4.rotationZ(0.5),
 
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(30),
+                color: AppColorsExt.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(RTRadius.xl),
               ),
             ),
           ),
@@ -281,11 +267,11 @@ class _TopHeader extends StatelessWidget {
               width: logoWidth,
               height: logoHeight,
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
+                color: AppColorsExt.white,
+                borderRadius: BorderRadius.circular(RTRadius.xl),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
+                    color: AppColorsExt.black.withValues(alpha: 0.1),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),

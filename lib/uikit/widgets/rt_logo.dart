@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_assets.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_fonts.dart';
+import '../../core/constants/rt_design_tokens.dart';
 
 class RtLogo extends StatelessWidget {
   const RtLogo({super.key, this.compact = false});
@@ -21,17 +22,17 @@ class RtLogo extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             color: AppColorsExt.primary,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(RTRadius.xl),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.all(RTSpace.s2),
             child: Image.asset(
               AppAssets.horizontalLogoForLocale(Localizations.localeOf(context)),
               fit: BoxFit.contain,
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: RTSpace.s2),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
